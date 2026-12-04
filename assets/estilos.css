@@ -608,6 +608,7 @@ h1 b { font-weight: 500; white-space: nowrap; }
 }
 
 .agenda-titulo { margin: 72px auto 32px; }
+.agenda-titulo:first-child { margin-top: 8px; }
 .agenda-titulo img { width: min(62vw, 300px); margin: 0 auto; }
 
 .agenda {
