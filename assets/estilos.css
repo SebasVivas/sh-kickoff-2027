@@ -710,7 +710,7 @@ html.en-intro .ir-agenda { visibility: hidden; }
 :root { --menu: 52px; }
 html:not(.con-js) { --menu: 0px; }
 html.con-js body { padding-top: var(--menu); }
-html.con-js .categoria:not(.activa) { display: none; }
+html { scroll-behavior: smooth; }
 .categoria { scroll-margin-top: var(--menu); }
 
 .menu {
@@ -745,7 +745,7 @@ html.en-intro .menu { visibility: hidden; }
 }
 
 .menu a:hover { border-bottom-color: rgba(234, 82, 139, .5); }
-.menu a[aria-current="page"] { border-bottom-color: var(--rosa); }
+.menu a[aria-current] { border-bottom-color: var(--rosa); }
 .menu a:focus-visible { outline: 3px solid var(--crema); outline-offset: -8px; }
 
 /* ---------- Movimiento en CSS ---------- */
@@ -755,6 +755,7 @@ html.en-intro .menu { visibility: hidden; }
 @keyframes mecer { from { transform: rotate(-.9deg); } to { transform: rotate(1.3deg); } }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .icono-play::before { display: none; }
 }

@@ -150,8 +150,9 @@
     salirCine();
   });
 
-  /* ------------------------------------------------------------------ Categorías ------ */
-  // El menú se arma solo: cada sección con class="categoria", un id y data-nombre aparece como opción.
+  /* ------------------------------------------------------------------ Menú ------------ */
+  // Es una landing: todas las secciones están una debajo de otra y el menú baja hasta cada una.
+  // El menú se arma solo con cada sección que tenga class="categoria", un id y data-nombre.
   const categorias = [...document.querySelectorAll(".categoria")];
   const menu = $(".menu");
   categorias.forEach((c) => {
@@ -161,20 +162,21 @@
     menu.append(enlace);
   });
 
-  function mostrarCategoria(id) {
-    const destino = categorias.find((c) => c.id === id) || categorias[0];
-    categorias.forEach((c) => c.classList.toggle("activa", c === destino));
-    menu.querySelectorAll("a").forEach((a) => {
-      if (a.getAttribute("href") === `#${destino.id}`) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+  // Resalta en el menú la sección que se está viendo
+  function marcar(id) {
+    menu.querySelectorAll("a").forEach((enlace) => {
+      if (enlace.getAttribute("href") === `#${id}`) enlace.setAttribute("aria-current", "location");
+      else enlace.removeAttribute("aria-current");
     });
-    // Al salir del inicio el video se detiene
-    if (destino.id !== "home" && medio && medio.pause) medio.pause();
-    scrollTo(0, 0);
+  }
+  marcar(categorias[0].id);
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    categorias.forEach((c) => observador.observe(c));
   }
 
-  addEventListener("hashchange", () => mostrarCategoria(location.hash.slice(1)));
-  mostrarCategoria(location.hash.slice(1));
   const entraPorCategoria = location.hash.length > 1 && location.hash !== "#home";
 
   if (!hayGsap) {
@@ -461,7 +463,11 @@
       raiz.classList.remove("en-intro");
       return;
     }
-    // Si el enlace lleva directo a una categoría (por ejemplo #agenda), se entra sin la reja
+    // Si el enlace lleva directo a una sección (por ejemplo #agenda), se entra sin la reja y se baja hasta ella
+    if (entraPorCategoria) {
+      const destino = document.getElementById(location.hash.slice(1));
+      if (destino) destino.scrollIntoView();
+    }
     if (completo && !entraPorCategoria) iniciar(introInicial);
     else entrarSinIntro();
   });
