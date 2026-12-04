@@ -20,7 +20,10 @@
   <script src="assets/pagina.js" defer onerror="document.documentElement.classList.add('listo')"></script>
 </head>
 <body>
-  <main class="portada">
+  <!-- Menú de categorías: se arma solo con cada sección que tenga class="categoria" y data-nombre -->
+  <nav class="menu" aria-label="Sections"></nav>
+
+  <main class="portada categoria" id="home" data-nombre="Home">
     <div class="escena" aria-hidden="true">
       <div class="camara-escena">
       <div class="mundo">
@@ -110,10 +113,6 @@
       </div>
     </div>
 
-    <a class="ir-agenda" href="#agenda" aria-label="See the agenda">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </a>
-
     <!-- La reja del KV, cerrada. Abrirla es un clic real, así que el video puede arrancar con sonido. -->
     <div class="rejas">
       <div class="rejas-marco">
@@ -131,8 +130,8 @@
     </div>
   </main>
 
-  <!-- Información del evento: se irá alimentando por etapas -->
-  <section class="info" id="agenda" aria-labelledby="titulo-agenda">
+  <!-- Categorías de información: se irán sumando por etapas. Cada una aparece sola en el menú. -->
+  <section class="info categoria" id="agenda" data-nombre="Agenda" aria-labelledby="titulo-agenda">
     <h2 class="agenda-titulo" id="titulo-agenda">
       <img src="assets/agenda-titulo.svg" alt="Agenda" width="457" height="82" loading="lazy">
     </h2>

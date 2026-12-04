@@ -467,8 +467,8 @@ h1 b { font-weight: 500; white-space: nowrap; }
 
   .portada {
     /* Todo el primer plano escala como un afiche: 1 unidad = 1/1000 del alto en 16:10 */
-    --u: min(100vw / 1600, 100svh / 1000);
-    height: 100svh;
+    --u: min(100vw / 1600, (100svh - var(--menu)) / 1000);
+    height: calc(100svh - var(--menu));
     padding: 0;
   }
 
@@ -521,7 +521,7 @@ h1 b { font-weight: 500; white-space: nowrap; }
     position: relative;
     justify-content: center;
     height: 100%;
-    padding-bottom: calc(var(--u) * 84); /* deja sitio a la flecha que baja a la agenda */
+    padding-bottom: calc(var(--u) * 6);
   }
 
   .merida {
@@ -705,6 +705,48 @@ html.en-intro .ir-agenda { visibility: hidden; }
 @media (max-height: 520px) { .ir-agenda { display: none; } }
 
 @keyframes invitar { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+
+/* ---------- Menú de categorías ---------- */
+:root { --menu: 52px; }
+html:not(.con-js) { --menu: 0px; }
+html.con-js body { padding-top: var(--menu); }
+html.con-js .categoria:not(.activa) { display: none; }
+.categoria { scroll-margin-top: var(--menu); }
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px, 8vw, 56px);
+  height: var(--menu);
+  padding: 0 var(--borde);
+  background: var(--azul);
+}
+
+.menu:empty { display: none; }
+html.en-intro .menu { visibility: hidden; }
+
+.menu a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-top: 3px;
+  border-bottom: 3px solid transparent;
+  color: var(--crema);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+
+.menu a:hover { border-bottom-color: rgba(234, 82, 139, .5); }
+.menu a[aria-current="page"] { border-bottom-color: var(--rosa); }
+.menu a:focus-visible { outline: 3px solid var(--crema); outline-offset: -8px; }
 
 /* ---------- Movimiento en CSS ---------- */
 @keyframes cargando { from { scale: .6; opacity: .4; } to { scale: 1.2; opacity: 1; } }

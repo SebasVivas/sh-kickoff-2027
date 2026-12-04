@@ -150,6 +150,33 @@
     salirCine();
   });
 
+  /* ------------------------------------------------------------------ Categorías ------ */
+  // El menú se arma solo: cada sección con class="categoria", un id y data-nombre aparece como opción.
+  const categorias = [...document.querySelectorAll(".categoria")];
+  const menu = $(".menu");
+  categorias.forEach((c) => {
+    const enlace = document.createElement("a");
+    enlace.href = `#${c.id}`;
+    enlace.textContent = c.dataset.nombre;
+    menu.append(enlace);
+  });
+
+  function mostrarCategoria(id) {
+    const destino = categorias.find((c) => c.id === id) || categorias[0];
+    categorias.forEach((c) => c.classList.toggle("activa", c === destino));
+    menu.querySelectorAll("a").forEach((a) => {
+      if (a.getAttribute("href") === `#${destino.id}`) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    // Al salir del inicio el video se detiene
+    if (destino.id !== "home" && medio && medio.pause) medio.pause();
+    scrollTo(0, 0);
+  }
+
+  addEventListener("hashchange", () => mostrarCategoria(location.hash.slice(1)));
+  mostrarCategoria(location.hash.slice(1));
+  const entraPorCategoria = location.hash.length > 1 && location.hash !== "#home";
+
   if (!hayGsap) {
     raiz.classList.add("listo");
     return;
@@ -434,7 +461,8 @@
       raiz.classList.remove("en-intro");
       return;
     }
-    if (completo) iniciar(introInicial);
+    // Si el enlace lleva directo a una categoría (por ejemplo #agenda), se entra sin la reja
+    if (completo && !entraPorCategoria) iniciar(introInicial);
     else entrarSinIntro();
   });
 
