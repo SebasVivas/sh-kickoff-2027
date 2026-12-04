@@ -170,6 +170,32 @@
     });
   }
   marcar(categorias[0].id);
+
+  // Al tocar una opción la página baja deslizándose hasta la sección (es una landing, no cambia de pantalla)
+  function deslizarA(destino) {
+    const inicio = scrollY;
+    const menuAlto = parseFloat(getComputedStyle(raiz).getPropertyValue("--menu")) || 0;
+    const fin = Math.max(0, destino.getBoundingClientRect().top + scrollY - menuAlto);
+    const duracion = sinMovimiento ? 500 : 1100;
+    const t0 = performance.now();
+    const paso = (ahora) => {
+      const t = Math.min(1, (ahora - t0) / duracion);
+      const suave = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      scrollTo({ top: inicio + (fin - inicio) * suave, behavior: "instant" });
+      if (t < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+
+  menu.addEventListener("click", (e) => {
+    const enlace = e.target.closest("a");
+    const destino = enlace && document.getElementById(enlace.getAttribute("href").slice(1));
+    if (!destino) return;
+    e.preventDefault();
+    history.replaceState(null, "", enlace.getAttribute("href"));
+    marcar(destino.id);
+    deslizarA(destino);
+  });
   if ("IntersectionObserver" in window) {
     const observador = new IntersectionObserver((entradas) => {
       entradas.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
