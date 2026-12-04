@@ -25,7 +25,10 @@
   aviso.textContent = "The video could not load. Check your connection and press play to try again.";
 
   function crearMedio() {
-    const { tipo, fuente, cliente } = reproductor.dataset;
+    const { tipo, cliente } = reproductor.dataset;
+    const fuente = reproductor.dataset.fuenteMovil && matchMedia("(max-width: 820px)").matches
+      ? reproductor.dataset.fuenteMovil
+      : reproductor.dataset.fuente;
     if (tipo === "archivo") {
       const video = document.createElement("video");
       video.src = fuente;
@@ -149,7 +152,6 @@
 
   if (!hayGsap) {
     raiz.classList.add("listo");
-    $(".revision").hidden = true;
     return;
   }
 
@@ -274,178 +276,6 @@
     return tl;
   }
 
-  /* ------------------------------------------------- Opción 2: el amanecer -------------- */
-  function crearEstrellas() {
-    const cielo = $(".noche-cielo");
-    if (cielo.childElementCount) return;
-    let semilla = 11;
-    const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
-    for (let i = 0; i < 120; i++) {
-      const estrella = document.createElement("i");
-      estrella.className = "estrella";
-      const lado = 1 + azar() * 1.6;
-      estrella.style.cssText = `left:${azar() * 100}%;top:${azar() * 100}%;width:${lado}px;height:${lado}px;opacity:${.35 + azar() * .65}`;
-      cielo.append(estrella);
-    }
-  }
-
-  function introAmanecer() {
-    estadoBase();
-    crearEstrellas();
-
-    const escena = $(".escena").getBoundingClientRect();
-    const mundo = $(".mundo").getBoundingClientRect();
-    const sol = $(".capa-sol img").getBoundingClientRect();
-    const sx = sol.left + sol.width / 2;
-    const sy = sol.top + sol.width / 2; // en el KV el sol asoma cortado: el ancho es su diámetro
-    const px = ((sx - mundo.left) / mundo.width) * 100;
-    const py = ((sy - mundo.top) / mundo.height) * 100;
-    const video = reproductor.getBoundingClientRect();
-    const vx = video.left + video.width / 2;
-    const vy = video.top + video.height / 2;
-    const d = Math.min(sol.width * .7, video.height * .85);
-
-    // Plano cerrado sobre el sol; al amanecer la cámara se abre hasta la composición final.
-    const ancha = pantallaAncha.matches;
-    const caja = $(".camara-escena").getBoundingClientRect();
-    const escalaCss = ancha ? 1.05 : 1.03;
-    const zoom = ancha ? 1.7 : 2.6;
-    const centroX = caja.left + caja.width / 2;
-    const centroY = caja.top + caja.height / 2;
-    const metaX = Math.max(innerWidth * .5, innerWidth - zoom * (caja.right - sx));
-    const metaY = innerHeight * (ancha ? .46 : .42);
-    gsap.set(".camara-escena", {
-      x: (metaX - centroX - zoom * (sx - centroX)) / escalaCss,
-      y: (metaY - centroY - zoom * (sy - centroY)) / escalaCss,
-      scale: zoom,
-    });
-
-    gsap.set(".noche-cielo, .noche, .sol-salida, .velo-noche", { autoAlpha: 1 });
-    gsap.set(".mundo", { clipPath: `circle(0% at ${px}% ${py}%)` });
-    gsap.set(".cielo", { backgroundColor: "#f6a9a0" });
-    gsap.set(".orbe", { left: sx - d / 2, top: sy - d / 2, width: d, height: d, autoAlpha: 0 });
-    gsap.set(".onda", { left: vx - video.height / 2, top: vy - video.height / 2, width: video.height, height: video.height, autoAlpha: 0 });
-    [[".halo-rosa", sol.width * 1.5], [".halo-claro", sol.width * 1.2]].forEach(([halo, lado]) => {
-      gsap.set(halo, {
-        left: `${((sx - lado / 2 - escena.left) / escena.width) * 100}%`,
-        top: `${((sy - lado / 2 - escena.top) / escena.height) * 100}%`,
-        width: `${(lado / escena.width) * 100}%`,
-        aspectRatio: 1,
-        autoAlpha: 0,
-      });
-    });
-    gsap.set(reproductor, { clipPath: "circle(0% at 50% 50%)" });
-    gsap.set(".icono-play", { autoAlpha: 0 });
-    gsap.set(".icono-play svg", { scale: 0, transformOrigin: "50% 50%" });
-
-    const tl = gsap.timeline({ onComplete: () => finalizar() });
-
-    // Estrellas y sol que sale por detrás de las siluetas
-    tl.fromTo(".estrella", { scale: .4 }, { scale: 1, duration: .7, ease: "sine.inOut", stagger: { each: .01, from: "random", repeat: 2, yoyo: true } }, 0)
-      .fromTo(".sol-salida", { yPercent: 118 }, { yPercent: 0, duration: 1.9, ease: "power2.out" }, .25)
-      .fromTo(".halo-claro", { autoAlpha: 0, scale: .45 }, { autoAlpha: .32, scale: 1, duration: 1.7, ease: "power2.out" }, .55)
-      .fromTo(".halo-rosa", { autoAlpha: 0, scale: .45 }, { autoAlpha: .22, scale: 1, duration: 1.9, ease: "power2.out" }, .75)
-
-      // La luz se abre desde el sol y pinta el mundo, mientras la cámara retrocede
-      .to(".camara-escena", { x: 0, y: 0, scale: 1, duration: 1.95, ease: "power2.inOut" }, 1.4)
-      .to(".mundo", { clipPath: `circle(170% at ${px}% ${py}%)`, duration: 1.45, ease: "power2.in" }, 1.6)
-      .to(".cielo", { backgroundColor: "#fbdcb8", duration: 1, ease: "none" }, 1.7)
-      .to(".cielo", { backgroundColor: "#cee9f4", duration: .75, ease: "power2.inOut" }, 2.85)
-      .to(".velo-noche", { autoAlpha: 0, duration: .9, ease: "power1.in" }, 2.15)
-      .set(".noche-cielo, .noche, .sol-salida, .halo", { autoAlpha: 0 }, 3.05)
-      .set(".mundo", { clearProps: "clipPath" }, 3.05);
-
-    entrarAves(tl, 2.3, -innerWidth * .2, innerHeight * .2);
-    entrarFrondas(tl, 2.55);
-    entrarLockup(tl, 2.75);
-
-    // Un pedazo de sol vuela al centro y se abre: adentro está el video
-    tl.set(".orbe", { autoAlpha: 1 }, 3.3)
-      .fromTo(".orbe", { scale: .1 }, { scale: 1, duration: .32, ease: "back.out(2.6)" }, 3.3)
-      .to(".orbe", { x: vx - sx, duration: .95, ease: "power2.inOut" }, 3.55)
-      .to(".orbe", { y: vy - sy, duration: .95, ease: "sine.in" }, 3.55)
-      .to(".orbe", { scale: (video.height * 1.04) / d, duration: .95, ease: "power2.in" }, 3.55)
-      .set(marco, { autoAlpha: 1 }, 4.35)
-      .to(reproductor, { clipPath: "circle(72% at 50% 50%)", duration: .85, ease: "expo.inOut" }, 4.35)
-      .fromTo(".onda", { autoAlpha: 1, scale: .7 }, { autoAlpha: 0, scale: 2.5, duration: 1, ease: "expo.out", immediateRender: false }, 4.72)
-      .to(".orbe", { autoAlpha: 0, duration: .2 }, 5)
-      .set(reproductor, { clearProps: "clipPath" }, 5.21)
-      .to(".icono-play", { autoAlpha: 1, duration: .3, ease: "power2.out" }, 4.95)
-      .to(".icono-play svg", { scale: 1, duration: .55, ease: "back.out(3)" }, 4.95);
-
-    entrarBloque(tl, 4.95);
-    entrarTextos(tl, 4.8);
-    return tl;
-  }
-
-  /* ------------------------------------------------- Opción 3: la selva ----------------- */
-  function construirTunel() {
-    const camara = $(".camara");
-    if (camara.childElementCount) return;
-    const mayor = Math.max(innerWidth, innerHeight);
-    const tipos = ["monstera", "agave", "hojas", "arbusto", "monstera", "agave", "flor"];
-    const total = pantallaAncha.matches ? 52 : 42;
-    let semilla = 7;
-    const azar = () => { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
-
-    const poner = (tipo, x, y, z, ancho, giro) => {
-      const hoja = new Image();
-      hoja.src = `assets/hoja-${tipo}.webp`;
-      hoja.alt = "";
-      hoja.className = "hoja-vuelo";
-      hoja.style.width = `${ancho}px`;
-      hoja.style.transform = `translate3d(${x - ancho / 2}px, ${y - ancho / 2}px, ${z}px) rotate(${giro}deg)`;
-      camara.append(hoja);
-    };
-
-    // Espiral de hojas con las puntas hacia el centro: mirada de lejos forma un túnel.
-    // El radio siempre supera media hoja, para que al pasar pegadas a la cámara se abran hacia los bordes.
-    for (let i = 0; i < total; i++) {
-      const angulo = i * 2.39996;
-      const ancho = mayor * (.34 + azar() * .2);
-      const radio = Math.max(mayor * (.36 + azar() * .2), ancho * .66);
-      const giro = (angulo * 180) / Math.PI - 90 + (azar() - .5) * 50;
-      poner(tipos[i % tipos.length], Math.cos(angulo) * radio, Math.sin(angulo) * radio, -3600 + (i / total) * 3800, ancho, giro);
-    }
-    // Dos hojas casi en el eje de la cámara: al pasarle por encima dan el golpe de velocidad
-    poner("monstera", -mayor * .16, mayor * .08, -1500, mayor * .6, 24);
-    poner("flor", mayor * .12, -mayor * .1, -700, mayor * .5, 40);
-  }
-
-  function introSelva() {
-    estadoBase();
-    construirTunel();
-    const escena = $(".escena").getBoundingClientRect();
-    // En vertical el túnel se centra en la pantalla; en horizontal, en el horizonte de la escena
-    const fuga = Math.round(pantallaAncha.matches ? escena.top + escena.height * horizonte() : innerHeight * .46);
-    $(".vuelo").style.setProperty("--vy", `${fuga}px`);
-
-    gsap.set(".vuelo", { display: "block" });
-    gsap.set(".camara", { z: 0, rotationZ: -16 });
-    gsap.set(".tunel", { scale: 1, autoAlpha: 1 });
-
-    const tl = gsap.timeline({ onComplete: () => finalizar() });
-
-    tl.to(".camara", { z: 4400, rotationZ: 8, duration: 2.5, ease: "power2.in" }, .2)
-      .to(".tunel", { scale: 44, duration: 2.5, ease: "power3.in" }, .2)
-      .to(".tunel", { autoAlpha: 0, duration: .45, ease: "power1.in" }, 1.45)
-      .to(".vuelo", { autoAlpha: 0, duration: .22, ease: "power1.in" }, 2.46)
-      .set(".vuelo", { display: "none" }, 2.72);
-
-    flujoMundo(tl, 1.9, { dur: 2.3 });
-    entrarAves(tl, 2.35, -innerWidth * .32, innerHeight * .3);
-    entrarFrondas(tl, 2.2);
-    entrarLockup(tl, 2.55);
-
-    // El video se levanta del suelo, como una tarjeta de un libro desplegable
-    tl.set(marco, { autoAlpha: 1, transformOrigin: "50% 100%" }, 2.9)
-      .fromTo(marco, { rotationX: 78, y: innerHeight * .1 }, { rotationX: 0, y: 0, duration: 1.15, ease: "back.out(1.25)" }, 2.9)
-      .set(marco, { transformOrigin: "50% 50%" }, 4.05);
-    entrarBloque(tl, 3.6);
-    entrarTextos(tl, 3.3);
-    return tl;
-  }
-
   /* ------------------------------------------------- La escena sigue viva ---------------- */
   function activarParallax(soloEscena = false) {
     if (sinMovimiento) return;
@@ -524,7 +354,7 @@
   }
 
   /* ------------------------------------------------- Control de las opciones ------------- */
-  const INTROS = { rejas: introRejas, amanecer: introAmanecer, selva: introSelva };
+  const INTROS = { rejas: introRejas };
 
   function iniciar(nombre) {
     limpiezas.forEach((f) => f());
@@ -533,22 +363,14 @@
     gsap.set([".atenuar", marco], { clearProps: "all" });
     restaurarReproductor();
     introActual = nombre;
-    $$(".revision button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.intro === nombre)));
-    const url = new URL(location.href);
-    url.searchParams.set("intro", nombre);
-    history.replaceState(null, "", url);
     raiz.classList.add("en-intro");
     scrollTo(0, 0);
     ctx = gsap.context(() => { linea = INTROS[nombre](); });
   }
 
-  $$(".revision button").forEach((boton) => {
-    boton.addEventListener("click", () => iniciar(boton.dataset.intro));
-  });
-
   // En cualquier momento se puede saltar la animación con un clic
   addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".revision, .abrir")) return;
+    if (e.target.closest(".abrir")) return;
     if (linea && linea.isActive()) linea.progress(1);
   });
   addEventListener("keydown", (e) => {
@@ -567,11 +389,7 @@
     } catch (e) { /* si falla, se queda la imagen y entra completa */ }
   }
 
-  const RECURSOS_INTRO = {
-    rejas: ["reja.webp", "baldosa.webp"],
-    amanecer: ["sol-disco.webp"],
-    selva: ["hoja-monstera.webp", "hoja-agave.webp", "hoja-hojas.webp", "hoja-arbusto.webp", "hoja-flor.webp"],
-  };
+  const RECURSOS_INTRO = { rejas: ["reja.webp", "baldosa.webp"] };
   const LIMITE_CARGA_MS = 15000;
 
   const pedirImagen = (nombre) => {
@@ -584,7 +402,7 @@
   function precargar(intro) {
     const frondas = pantallaAncha.matches ? ["fronda.webp"] : ["m-fronda-izq.webp", "m-fronda-der.webp"];
     const extras = [...frondas, "papel.webp", ...RECURSOS_INTRO[intro]].map(pedirImagen);
-    const enPagina = $$("img").filter((im) => im.loading !== "lazy" && (intro === "amanecer" || !im.classList.contains("noche")));
+    const enPagina = $$(".portada img").filter((im) => im.loading !== "lazy");
     const tareas = [...[...enPagina, ...extras].map((im) => im.decode()), incrustarLockup(), document.fonts.ready];
     let hechas = 0;
     const avance = (p) => Promise.resolve(p).catch(() => {}).finally(() => {
@@ -606,8 +424,7 @@
     });
   }
 
-  const pedida = new URLSearchParams(location.search).get("intro");
-  const introInicial = INTROS[pedida] ? pedida : "rejas";
+  const introInicial = "rejas";
 
   precargar(introInicial).then((completo) => {
     raiz.classList.add("listo");

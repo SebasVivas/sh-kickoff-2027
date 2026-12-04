@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Structural Heart 2027 Kick-Off | Abbott</title>
+  <title>2027 CALA SH Kick-Off Meeting | Abbott</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#cee9f4">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -21,22 +21,8 @@
 </head>
 <body>
   <main class="portada">
-    <div class="velo-noche" aria-hidden="true"></div>
-
     <div class="escena" aria-hidden="true">
       <div class="camara-escena">
-      <div class="noche-cielo"></div>
-      <div class="halo halo-rosa"></div>
-      <div class="halo halo-claro"></div>
-      <picture>
-        <source media="(min-width: 480px) and (min-aspect-ratio: 1/1)" srcset="assets/d-sol.webp">
-        <img class="sol-salida" src="assets/m-sol.webp" alt="">
-      </picture>
-      <picture>
-        <source media="(min-width: 480px) and (min-aspect-ratio: 1/1)" srcset="assets/d-noche.webp">
-        <img class="noche" src="assets/m-noche.webp" alt="">
-      </picture>
-
       <div class="mundo">
         <div class="cielo"></div>
         <div class="capa capa-sol">
@@ -86,8 +72,6 @@
 
     <img class="ave-viajera" src="assets/ave4.webp" alt="" aria-hidden="true">
     <div class="atenuar" aria-hidden="true"></div>
-    <div class="orbe" aria-hidden="true"></div>
-    <div class="onda" aria-hidden="true"></div>
 
     <div class="contenido">
       <img class="merida" src="assets/merida.svg" alt="Mérida, Yucatán. See you there!" width="385" height="202">
@@ -96,27 +80,27 @@
         <span class="bloque-riso" aria-hidden="true"></span>
         <!--
           Para cambiar el video solo se editan estos atributos:
-          - Archivo propio:     data-tipo="archivo" data-fuente="video/nombre.mp4"
+          - Archivo propio:     data-tipo="archivo" data-fuente="video/nombre.mp4" (data-fuente-movil: versión liviana para celular)
           - Cloudflare Stream:  data-tipo="stream"  data-cliente="customer-XXXX" data-fuente="ID_DEL_VIDEO"
           - YouTube:            data-tipo="youtube" data-fuente="ID_DEL_VIDEO"
           data-formato (arriba): "horizontal" (16:9) o "vertical" (9:16).
         -->
-        <div class="reproductor" data-tipo="archivo" data-fuente="video/video-prueba.mp4">
+        <div class="reproductor" data-tipo="archivo" data-fuente="video/kickoff-1080.mp4" data-fuente-movil="video/kickoff-720.mp4">
           <button class="reproducir" type="button" aria-label="Play video">
-            <img src="assets/poster.webp" alt="" width="1280" height="720">
+            <img src="assets/poster.webp" alt="" width="1600" height="900">
             <span class="icono-play" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M17 11.5v25L38 24z"/></svg>
             </span>
           </button>
           <noscript>
-            <video src="video/video-prueba.mp4" poster="assets/poster.webp" controls playsinline preload="none"></video>
+            <video src="video/kickoff-1080.mp4" poster="assets/poster.webp" controls playsinline preload="none"></video>
           </noscript>
         </div>
       </div>
 
       <div class="identidad">
         <img class="abbott" src="assets/abbott.svg" alt="Abbott" width="418" height="74">
-        <h1>Structural Heart <b>2027 Kick-Off</b></h1>
+        <h1>2027 CALA SH <b>Kick-Off Meeting</b></h1>
         <span class="separador" aria-hidden="true"></span>
         <picture class="frase">
           <source media="(min-width: 480px) and (min-aspect-ratio: 1/1)" srcset="assets/frase-linea.svg" width="1272" height="84">
@@ -126,14 +110,18 @@
       </div>
     </div>
 
-    <!-- Opción 1: la reja del KV, cerrada. Abrirla es un clic real, así que el video puede arrancar con sonido. -->
+    <a class="ir-agenda" href="#agenda" aria-label="See the agenda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+
+    <!-- La reja del KV, cerrada. Abrirla es un clic real, así que el video puede arrancar con sonido. -->
     <div class="rejas">
       <div class="rejas-marco">
         <div class="hoja-reja izq"><span class="media-baldosa"></span></div>
         <div class="hoja-reja der"><span class="media-baldosa"></span></div>
         <div class="letrero">
           <img src="assets/abbott.svg" alt="Abbott" width="418" height="74">
-          <p>Structural Heart <b>2027 Kick-Off</b></p>
+          <p>2027 CALA SH <b>Kick-Off Meeting</b></p>
         </div>
         <button class="abrir" type="button">
           <span class="abrir-anillo" aria-hidden="true"></span>
@@ -141,20 +129,59 @@
         </button>
       </div>
     </div>
+  </main>
 
-    <!-- Opción 3: túnel de hojas; las hojas las crea pagina.js en profundidad -->
-    <div class="vuelo" aria-hidden="true">
-      <div class="tunel"></div>
-      <div class="camara"></div>
+  <!-- Información del evento: se irá alimentando por etapas -->
+  <section class="info" id="agenda" aria-labelledby="titulo-agenda">
+    <div class="sede">
+      <p class="sede-etiqueta">Hotel</p>
+      <h2 class="sede-nombre">Hyatt Regency Merida</h2>
+      <p class="sede-fecha">February 4th</p>
+      <span class="linea-rosa" aria-hidden="true"></span>
+      <p class="sede-nota">We will send you all the details soon so you can book your room at the event's special price.</p>
     </div>
 
-    <!-- Solo para revisar las tres opciones. Se quita cuando se elija la definitiva. -->
-    <nav class="revision" aria-label="Probar intros">
-      <p>Probar intro</p>
-      <button type="button" data-intro="rejas" aria-label="Opción 1: Las rejas"><b>1</b><span>Las rejas</span></button>
-      <button type="button" data-intro="amanecer" aria-label="Opción 2: El amanecer"><b>2</b><span>El amanecer</span></button>
-      <button type="button" data-intro="selva" aria-label="Opción 3: La selva"><b>3</b><span>La selva</span></button>
-    </nav>
-  </main>
+    <h2 class="agenda-titulo" id="titulo-agenda">
+      <img src="assets/agenda-titulo.svg" alt="Agenda" width="457" height="82" loading="lazy">
+    </h2>
+
+    <div class="agenda">
+      <article class="dia">
+        <h3>Day 1 - <small>Wednesday</small></h3>
+        <dl>
+          <div><dt>AM</dt><dd>Arrivals</dd></div>
+          <div><dt>PM</dt><dd>Rehearsals</dd></div>
+          <div><dt>Evening</dt><dd>Welcome Cocktails</dd></div>
+        </dl>
+      </article>
+      <article class="dia">
+        <h3>Day 2 - <small>Thursday</small></h3>
+        <dl>
+          <div><dt>AM</dt><dd>Plenary</dd></div>
+          <div><dt>PM</dt><dd>Plenary</dd></div>
+          <div><dt>Evening</dt><dd>External Dinner</dd></div>
+        </dl>
+      </article>
+      <article class="dia">
+        <h3>Day 3 - <small>Friday</small></h3>
+        <dl>
+          <div><dt>AM</dt><dd>Franchise Breakout</dd></div>
+          <div><dt>PM</dt><dd>External Activity</dd></div>
+          <div><dt>Evening</dt><dd>External Dinner</dd></div>
+        </dl>
+      </article>
+      <article class="dia">
+        <h3>Day 4 - <small>Saturday</small></h3>
+        <dl>
+          <div><dt>AM</dt><dd>Geo Breakouts</dd></div>
+          <div><dt>PM</dt><dd>Free</dd></div>
+          <div><dt>Evening</dt><dd>GALA Awards</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <img class="cierre-abbott" src="assets/abbott.svg" alt="Abbott" width="418" height="74" loading="lazy">
+    <img class="arcos" src="assets/agenda-arcos.webp" alt="" aria-hidden="true" width="1000" height="961" loading="lazy">
+  </section>
 </body>
 </html>

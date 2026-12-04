@@ -81,14 +81,6 @@ html.con-js:not(.listo) body::before {
   padding-bottom: 40px;
 }
 
-.velo-noche {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  visibility: hidden;
-  background: var(--noche-suelo);
-}
-
 .escena {
   position: relative;
   z-index: 1;
@@ -126,7 +118,7 @@ html.con-js:not(.listo) body::before {
 .capa-frente { z-index: 8; }
 .fronda-derecha { z-index: 9; }
 
-.capa-sol img, .sol-salida {
+.capa-sol img {
   position: absolute;
   inset: auto;
   top: 47.73%;
@@ -135,34 +127,6 @@ html.con-js:not(.listo) body::before {
   height: auto;
   aspect-ratio: 631 / 419;
 }
-
-/* Capas de la noche (opción 2): quedan ocultas hasta que esa intro las muestra */
-.noche-cielo {
-  position: absolute;
-  inset: -60% -30% calc(100% - var(--horizonte)) -30%;
-  overflow: hidden;
-  visibility: hidden;
-  background: var(--noche);
-}
-
-.noche, .sol-salida, .halo { visibility: hidden; }
-.noche { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-.estrella {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--crema);
-}
-
-.halo {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.halo-rosa { background: var(--rosa); }
-.halo-claro { background: #f6c76a; }
 
 /* Frondas */
 .fronda { position: absolute; }
@@ -268,7 +232,7 @@ h1 {
   line-height: 1.25;
 }
 
-h1 b { font-weight: 500; }
+h1 b { font-weight: 500; white-space: nowrap; }
 
 .separador {
   width: 18vw;
@@ -377,25 +341,12 @@ h1 b { font-weight: 500; }
 
 /* Modo cine: cuando el video suena, la escena se apaga */
 .atenuar {
-  position: fixed;
+  position: absolute; /* solo la parte del video: la agenda nunca se oscurece */
   inset: 0;
   z-index: 4;
   visibility: hidden;
   background: var(--noche);
 }
-
-/* Sol que se convierte en el video (opción 2) */
-.orbe, .onda {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  visibility: hidden;
-  border-radius: 50%;
-}
-
-.orbe { background: url("sol-disco.webp") center / cover; }
-.onda { border: 4px solid #f6c76a; }
 
 /* ---------- Opción 1: las rejas ---------- */
 .rejas {
@@ -462,13 +413,12 @@ h1 b { font-weight: 500; }
 .letrero p {
   margin: 10px 0 0;
   font-size: clamp(14px, min(2.4svh, 4.2vw), 21px);
-  white-space: nowrap;
   font-weight: 200;
   font-style: italic;
   line-height: 1.25;
 }
 
-.letrero b { font-weight: 500; }
+.letrero b { font-weight: 500; white-space: nowrap; }
 
 .abrir {
   position: absolute;
@@ -511,103 +461,6 @@ h1 b { font-weight: 500; }
 .abrir:focus-visible { outline: none; }
 .abrir:focus-visible .abrir-texto { outline: 3px solid var(--crema); outline-offset: 3px; }
 
-/* ---------- Opción 3: túnel de hojas ---------- */
-.vuelo {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: none;
-  overflow: hidden;
-  perspective: 700px;
-  perspective-origin: 50% var(--vy, 50%);
-}
-
-.tunel {
-  position: absolute;
-  top: var(--vy, 50%);
-  left: 50%;
-  width: 240vmax;
-  height: 240vmax;
-  margin: -120vmax 0 0 -120vmax;
-  border: 117vmax solid var(--verde);
-  border-radius: 50%;
-}
-
-.camara {
-  position: absolute;
-  top: var(--vy, 50%);
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-}
-
-.hoja-vuelo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: auto;
-  max-width: none;
-}
-
-/* ---------- Panel de revisión (se quita con la versión final) ---------- */
-.revision {
-  position: fixed;
-  top: 50%;
-  right: 14px;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 168px;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  translate: 0 -50%;
-}
-
-.revision[hidden], html:not(.con-js) .revision { display: none; }
-
-.revision p {
-  margin: 0 0 2px;
-  padding: 6px 12px;
-  background: var(--crema);
-  color: var(--azul);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.revision button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 12px;
-  border: 0;
-  background: var(--azul);
-  color: var(--crema);
-  font: inherit;
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color .15s, translate .2s var(--salida);
-}
-
-.revision b { font-size: 18px; }
-.revision button:hover { background: var(--verde); translate: -4px 0; }
-.revision button[aria-pressed="true"] { background: var(--rosa); color: #17193f; }
-.revision button:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; }
-
-@media (max-width: 639px) {
-  .revision {
-    top: calc(8px + env(safe-area-inset-top));
-    right: 8px;
-    width: 46px;
-    translate: none;
-  }
-
-  .revision p, .revision span { display: none; }
-  .revision button { justify-content: center; padding: 0; }
-}
-
 /* ---------- Computador: las mismas piezas abiertas a lado y lado del video ---------- */
 @media (min-width: 480px) and (min-aspect-ratio: 1/1) {
   :root { --horizonte: 59.67%; }
@@ -637,7 +490,7 @@ h1 b { font-weight: 500; }
   .fronda-izquierda, .fronda-derecha { z-index: 10; }
   .aves { z-index: 9; }
 
-  .capa-sol img, .sol-salida {
+  .capa-sol img {
     top: 30.83%;
     left: 69.17%;
     width: 18.75%;
@@ -668,7 +521,7 @@ h1 b { font-weight: 500; }
     position: relative;
     justify-content: center;
     height: 100%;
-    padding-bottom: calc(var(--u) * 6);
+    padding-bottom: calc(var(--u) * 84); /* deja sitio a la flecha que baja a la agenda */
   }
 
   .merida {
@@ -712,6 +565,145 @@ h1 b { font-weight: 500; }
 
   .emblema { display: none; }
 }
+
+/* ---------- Hotel y agenda (diseño del 27 de noviembre) ---------- */
+@font-face { font-family: "Poppins"; src: url("poppins-100.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("poppins-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("poppins-300i.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("poppins-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+.info {
+  --verde-agenda: #194a43;
+  --crema-agenda: #fdf2bf;
+  --rosa-linea: #f46ca8;
+  position: relative;
+  overflow: hidden;
+  padding: 56px var(--borde) 72px;
+  color: var(--azul);
+  text-align: center;
+}
+
+.info > :not(.arcos) { position: relative; z-index: 1; }
+
+.sede { max-width: 560px; margin: 0 auto; }
+.sede-etiqueta { margin: 0; font-size: clamp(30px, 8vw, 46px); font-weight: 100; line-height: 1.1; }
+.sede-nombre { margin: 2px 0 0; font-size: clamp(21px, 5.6vw, 32px); font-style: italic; font-weight: 500; line-height: 1.2; }
+.sede-fecha { margin: 12px 0 0; font-size: clamp(16px, 4.2vw, 22px); font-weight: 300; }
+
+.linea-rosa {
+  display: block;
+  width: min(36vw, 150px);
+  height: 3px;
+  margin: 28px auto;
+  background: var(--rosa-linea);
+}
+
+.sede-nota {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-size: clamp(17px, 4.6vw, 22px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+.agenda-titulo { margin: 72px auto 32px; }
+.agenda-titulo img { width: min(62vw, 300px); margin: 0 auto; }
+
+.agenda {
+  display: grid;
+  gap: 22px;
+  width: min(100%, 620px);
+  margin: 0 auto;
+  color: #111;
+  text-align: left;
+}
+
+.dia { margin: 0; }
+
+.dia h3 {
+  margin: 0;
+  padding: 9px 16px 8px;
+  border-radius: 0 999px 0 0;
+  background: var(--verde-agenda);
+  color: var(--crema-agenda);
+  font-size: clamp(16px, 4.4vw, 21px);
+  text-transform: uppercase;
+  font-weight: 300;
+  text-align: center;
+}
+
+.dia h3 small { font-size: .78em; font-weight: 300; text-transform: uppercase; }
+
+.dia dl {
+  margin: 0;
+  border: 1.5px solid var(--verde-agenda);
+  border-top: 0;
+  border-radius: 0 0 28px 0;
+}
+
+.dia dl div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+}
+
+.dia dl div + div { border-top: 1px solid var(--verde-agenda); }
+
+.dia dt, .dia dd {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: clamp(14px, 3.8vw, 17px);
+  font-weight: 500;
+}
+
+.dia dt { border-right: 1px solid var(--verde-agenda); text-align: center; text-transform: uppercase; }
+.dia dd { padding-left: 16px; }
+
+.cierre-abbott { width: min(56vw, 260px); margin: 72px auto 0; }
+
+.arcos {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: min(100%, 980px);
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Flecha para bajar a la agenda (solo cuando el primer pantallazo ocupa toda la ventana) */
+.ir-agenda { display: none; }
+
+@media (min-width: 480px) and (min-aspect-ratio: 1/1) {
+  .info { padding: 120px 24px 120px; }
+  .agenda { gap: 26px; }
+  .agenda-titulo { margin-top: 96px; }
+
+  .ir-agenda {
+    position: absolute;
+    bottom: calc(var(--u) * 18);
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--crema);
+    animation: invitar 2.2s ease-in-out infinite;
+  }
+
+  .ir-agenda svg { width: 20px; height: 20px; }
+  .ir-agenda:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+}
+
+html.en-intro .ir-agenda { visibility: hidden; }
+@media (max-height: 520px) { .ir-agenda { display: none; } }
+
+@keyframes invitar { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 
 /* ---------- Movimiento en CSS ---------- */
 @keyframes cargando { from { scale: .6; opacity: .4; } to { scale: 1.2; opacity: 1; } }
