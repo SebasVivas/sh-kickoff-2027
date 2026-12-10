@@ -15,9 +15,9 @@
     document.documentElement.classList.add("con-js");
     window.__seguro = setTimeout(function () { document.documentElement.classList.add("listo"); }, 20000);
   </script>
-  <link rel="stylesheet" href="assets/estilos.css?v=20261204c">
-  <script src="assets/vendor/gsap.min.js?v=20261204c" defer></script>
-  <script src="assets/pagina.js?v=20261204c" defer onerror="document.documentElement.classList.add('listo')"></script>
+  <link rel="stylesheet" href="assets/estilos.css?v=20261210b">
+  <script src="assets/vendor/gsap.min.js?v=20261210b" defer></script>
+  <script src="assets/pagina.js?v=20261210b" defer onerror="document.documentElement.classList.add('listo')"></script>
 </head>
 <body>
   <!-- Menú de categorías: se arma solo con cada sección que tenga class="categoria" y data-nombre -->
@@ -103,13 +103,14 @@
 
       <div class="identidad">
         <img class="abbott" src="assets/abbott.svg" alt="Abbott" width="418" height="74">
-        <h1>2027 CALA SH <b>Kick-Off Meeting</b></h1>
+        <h1>2027 CALA SH Kick-Off Meeting</h1>
         <span class="separador" aria-hidden="true"></span>
         <picture class="frase">
-          <source media="(min-width: 480px) and (min-aspect-ratio: 1/1)" srcset="assets/frase-linea.svg" width="1272" height="84">
-          <img src="assets/frase.svg" alt="Passion to lead. Power to win" width="678" height="177">
+          <source media="(min-width: 480px) and (min-aspect-ratio: 1/1)" srcset="assets/frase-linea.webp" width="2400" height="135">
+          <img src="assets/frase.webp" alt="Passion to lead. Power to win" width="1400" height="356">
         </picture>
         <img class="emblema" src="assets/emblema.webp" alt="" width="695" height="433" loading="lazy">
+        <span class="separador separador-final" aria-hidden="true"></span>
       </div>
     </div>
 
@@ -120,7 +121,7 @@
         <div class="hoja-reja der"><span class="media-baldosa"></span></div>
         <div class="letrero">
           <img src="assets/abbott.svg" alt="Abbott" width="418" height="74">
-          <p>2027 CALA SH <b>Kick-Off Meeting</b></p>
+          <p>2027 CALA SH Kick-Off Meeting</p>
         </div>
         <button class="abrir" type="button">
           <span class="abrir-anillo" aria-hidden="true"></span>
@@ -136,39 +137,32 @@
       <img src="assets/agenda-titulo.svg" alt="Agenda" width="457" height="82" loading="lazy">
     </h2>
 
-    <div class="agenda">
-      <article class="dia">
-        <h3>Day 1 - <small>Wednesday</small></h3>
-        <dl>
-          <div><dt>AM</dt><dd>Arrivals</dd></div>
-          <div><dt>PM</dt><dd>Rehearsals</dd></div>
-          <div><dt>Evening</dt><dd>Welcome Cocktails</dd></div>
-        </dl>
-      </article>
-      <article class="dia">
-        <h3>Day 2 - <small>Thursday</small></h3>
-        <dl>
-          <div><dt>AM</dt><dd>Plenary</dd></div>
-          <div><dt>PM</dt><dd>Plenary</dd></div>
-          <div><dt>Evening</dt><dd>External Dinner</dd></div>
-        </dl>
-      </article>
-      <article class="dia">
-        <h3>Day 3 - <small>Friday</small></h3>
-        <dl>
-          <div><dt>AM</dt><dd>Franchise Breakout</dd></div>
-          <div><dt>PM</dt><dd>External Activity</dd></div>
-          <div><dt>Evening</dt><dd>External Dinner</dd></div>
-        </dl>
-      </article>
-      <article class="dia">
-        <h3>Day 4 - <small>Saturday</small></h3>
-        <dl>
-          <div><dt>AM</dt><dd>Geo Breakouts</dd></div>
-          <div><dt>PM</dt><dd>Free</dd></div>
-          <div><dt>Evening</dt><dd>GALA Awards</dd></div>
-        </dl>
-      </article>
+    <div class="grilla">
+      <p class="g-dia" style="grid-column: 2">Day 1<b>Feb 4th</b></p>
+      <p class="g-dia" style="grid-column: 3">Day 2<b>Feb 5th</b></p>
+      <p class="g-dia" style="grid-column: 4">Day 3<b>Feb 6th</b></p>
+      <p class="g-dia" style="grid-column: 5">Day 4<b>Feb 7th</b></p>
+      <p class="g-dia" style="grid-column: 6">Day 5<b>Feb 8th</b></p>
+      <span class="g-barra" aria-hidden="true"></span>
+      <p class="g-tit g-tiempo" style="grid-column: 1">Time</p>
+      <p class="g-tit" style="grid-column: 2">Wed</p>
+      <p class="g-tit" style="grid-column: 3">Thu</p>
+      <p class="g-tit" style="grid-column: 4">Fri</p>
+      <p class="g-tit" style="grid-column: 5">Sat</p>
+      <p class="g-tit" style="grid-column: 6">Sun</p>
+      <p class="g-hora g-corte" style="grid-row: 3">AM</p>
+      <p class="g-hora g-corte" style="grid-row: 4">PM</p>
+      <p class="g-hora" style="grid-row: 5">Evening</p>
+      <p class="b crema" style="grid-area: 3 / 2 / 5 / 3">Arrivals</p>
+      <p class="b verde" style="grid-area: 5 / 2 / 6 / 3">Welcome cocktail</p>
+      <p class="b celeste" style="grid-area: 3 / 3 / 5 / 4">Plenary</p>
+      <p class="b rosa" style="grid-area: 5 / 3 / 6 / 4">External dinner</p>
+      <p class="b amarillo" style="grid-area: 3 / 4 / 4 / 5">Franchise breakouts</p>
+      <p class="b rosa" style="grid-area: 4 / 4 / 6 / 5">External activity with dinner</p>
+      <p class="b amarillo" style="grid-area: 3 / 5 / 4 / 6">Geos breakouts</p>
+      <p class="b crema" style="grid-area: 4 / 5 / 5 / 6">Free time</p>
+      <p class="b azul" style="grid-area: 5 / 5 / 6 / 6">Gala dinner</p>
+      <p class="b crema" style="grid-area: 3 / 6 / 6 / 7">Departures</p>
     </div>
 
     <img class="cierre-abbott" src="assets/abbott.svg" alt="Abbott" width="418" height="74" loading="lazy">
